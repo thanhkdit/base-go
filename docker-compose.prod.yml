@@ -1,0 +1,15 @@
+services:
+  app:
+    image: localhost:5000/myapp:${APP_IMAGE_TAG:-latest}
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - ENV=${ENV}
+    networks:
+      - scaleo-server_scaleo

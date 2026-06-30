@@ -1,0 +1,14 @@
+.env
+.idea
+go-base-api
+test.http
+dinos-container
+tmp/
+git.sh
+
+/go-base-api
+/build
+/data
+
+# Wire generated files (if you don't want to push generated code)
+**/wire_gen.go

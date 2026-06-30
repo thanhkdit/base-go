@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    volumes:
+      - ./:/app
+    extra_hosts:
+      - "scaleo-server.loc:172.17.0.1" 
+    working_dir: /app
+    environment:
+      ENV: local

@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    volumes:
+      - ./private_keys:/app/private_keys:ro
+      - ./storage:/app/storage
+    depends_on:
+      - redis
+    networks:
+      - scaleo-server_scaleo
+
+  redis:
+    container_name: "${REDIS_HOST}"
+    image: redis:latest
+    restart: always
+    ports:
+    - "${REDIS_PORT}:${REDIS_PORT}"
+    command: redis-server --port ${REDIS_PORT} --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - scaleo-server_scaleo
+volumes:
+  db_data:
+  redis-data:
+    driver: local
+networks:
+  scaleo-server_scaleo:
+    external: true

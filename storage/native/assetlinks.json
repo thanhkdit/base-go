@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dinos.tingx",
+      "sha256_cert_fingerprints": [
+        "E0:69:A2:8E:CE:5D:FA:D1:6C:A9:3F:DB:32:56:53:07:09:D6:02:DF:C0:9C:3C:FD:03:C0:1D:11:97:5F:24:EC",
+        "E1:9E:D7:2D:B9:40:4F:5E:27:0F:4E:75:A3:CB:0B:A2:B1:BA:D2:02:F0:DF:DA:41:6A:B6:3E:7A:CD:D2:D3:EA"
+      ]
+    }
+  }
+]

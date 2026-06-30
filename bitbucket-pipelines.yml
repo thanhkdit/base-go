@@ -1,0 +1,34 @@
+image: atlassian/default-image:2  # Sử dụng image mặc định của Bitbucket
+
+pipelines:
+  branches:
+    dev:
+      - step:
+          name: Deploy to Development Server
+          deployment: Test
+          script:
+            - echo "Deploying to Development environment"
+
+            # Thiết lập SSH
+            - chmod +x scripts/deploy/setup_ssh.sh && scripts/deploy/setup_ssh.sh
+
+            # Tạo biến môi trường từ .env.example
+#            - chmod +x scripts/deploy/generate_env_variables.sh && scripts/deploy/generate_env_variables.sh
+#
+#            # Kiểm tra sự tồn tại của variables_list.txt
+#            - if [ -f "variables_list.txt" ]; then
+#              grep -E "^($(tr '\n' '|' < variables_list.txt | sed 's/|$//'))=" < <(env) > env_variables.txt;
+#              else
+#              echo "variables_list.txt không tồn tại!" && exit 1;
+#              fi
+#
+#            # Truyền file biến môi trường qua SSH
+#            - scp env_variables.txt root@103.172.237.78:/home/dev-tingx/.env
+
+            # Triển khai qua SSH
+            - ssh root@103.172.237.78 "
+              export PATH=\$PATH:/usr/local/go/bin &&
+              cd /home/dev-tingx &&
+              chmod +x deploy.sh &&
+              ./deploy.sh
+              "

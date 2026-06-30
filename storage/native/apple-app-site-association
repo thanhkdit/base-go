@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "PXDJ9LJ9CY.com.dinos.tingx",
+        "paths": [ "/native/*" ]
+      }
+    ]
+  }
+}

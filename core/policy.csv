@@ -1,0 +1,4 @@
+p, admin, /users, GET
+p, user, /profile, GET
+g, alice, admin
+g, bob, user
